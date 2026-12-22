@@ -8,6 +8,8 @@
  * ===================================================================== */
 
 const EMAIL = '1125810347@qq.com';
+/* GitHub Pages 子路径：语言切换链接前缀，根相对路径，避免丢 /my-web/ */
+const BASE = '/my-web';
 const FALLBACK = ['en', 'zh-CN'];
 
 /* 发货地区 → 语言 / 页面文件 / 货币 */
@@ -384,12 +386,12 @@ function applyLang(lang){
   });
 
   const sel = document.getElementById('langSelect');
-  if (sel) sel.value = '/' + LOCALES.find(l => l.code === lang).dir + '/';
+  if (sel) sel.value = BASE + '/' + LOCALES.find(l => l.code === lang).dir + '/';
 }
 
 function initSelect(){
   const sel = document.getElementById('langSelect');
-  sel.innerHTML = LOCALES.map(l => `<option value="/${l.dir}/">${l.name}</option>`).join('');
+  sel.innerHTML = LOCALES.map(l => `<option value="${BASE}/${l.dir}/">${l.name}</option>`).join('');
   sel.addEventListener('change', () => { window.location.href = sel.value; });
 }
 
