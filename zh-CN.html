@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>宠物用品批发 | 产地中国</title>
+  <meta name="description" content="宠物用品批发，单品起订量10件，产地中国，邮件咨询报价与运费。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="zh-CN.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="alternate" hreflang="zh-CN" href="zh-CN.html">
+  <link rel="alternate" hreflang="zh-TW" href="zh-TW.html">
+  <link rel="alternate" hreflang="ja" href="ja.html">
+  <link rel="alternate" hreflang="ko" href="ko.html">
+  <link rel="alternate" hreflang="vi" href="vi.html">
+  <link rel="alternate" hreflang="th" href="th.html">
+  <link rel="alternate" hreflang="pt-BR" href="pt-BR.html">
+  <link rel="alternate" hreflang="ru" href="ru.html">
+  <link rel="alternate" hreflang="tr" href="tr.html">
+  <link rel="alternate" hreflang="ms" href="ms.html">
+  <link rel="alternate" hreflang="km" href="km.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "宠物用品批发",
+    "email": "1125810347@qq.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "CN"
+    }
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f8f9fa; color: #222; line-height: 1.6; }
+    header { background: #222; color: white; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap:12px; }
+    .logo { font-size: 20px; font-weight: bold; }
+    select { padding: 6px 10px; border-radius: 6px; border: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    .intro { margin-bottom: 32px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+    .card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px #00000015; }
+    .card img { width: 100%; height: 200px; object-fit: cover; }
+    .card-body { padding: 16px; }
+    .madein { color: #666; font-size: 13px; margin: 4px 0; }
+    .price { font-size: 18px; font-weight: bold; color: #b32424; margin:8px 0; }
+    .moq { font-size:14px; color:#444; margin-bottom:10px; }
+    .desc { font-size:14px; color:#555; margin-bottom:12px; }
+    .btn { display: inline-block; background: #2563eb; color: white; padding: 8px 14px; border-radius: 6px; text-decoration: none; font-size:14px; }
+    .policy { margin-top:40px; background:#fff; padding:20px; border-radius:10px; }
+    footer { margin-top:40px; padding:20px; text-align:center; color:#666; font-size:14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">宠物用品批发</div>
+    <select id="langSelector">
+      <option value="en.html">English</option>
+      <option value="zh-CN.html" selected>简体中文</option>
+      <option value="zh-TW.html">繁體中文</option>
+      <option value="ja.html">日本語</option>
+      <option value="ko.html">한국어</option>
+      <option value="vi.html">Tiếng Việt</option>
+      <option value="th.html">ไทย</option>
+      <option value="pt-BR.html">Português (BR)</option>
+      <option value="ru.html">Русский</option>
+      <option value="tr.html">Türkçe</option>
+      <option value="ms.html">Bahasa Melayu</option>
+      <option value="km.html">ខ្មែរ</option>
+    </select>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <h2>宠物用品批发</h2>
+      <p style="margin-top:8px">中国产宠物用品，单品起订量：10件。汇率仅供参考，最终价格以正式报价单为准。</p>
+    </section>
+    <section class="grid" id="productGrid"></section>
+    <section class="policy">
+      <h3>批发条款</h3>
+      <p style="margin-top:8px">所有商品产地为中国，每个单品最低起订10件。请发邮件获取准确报价与运费。</p>
+    </section>
+  </main>
+  <footer>联系邮箱：1125810347@qq.com | 汇率仅供参考</footer>
+<script>
+const currency = { code:"CNY", rate:1, symbol:"¥" };
+const products = [
+  {
+    img: "https://via.placeholder.com/400x300/e8f4ff/222?text=Dog+Food",
+    alt: "成犬干粮",
+    name: "成犬干粮",
+    desc: "成犬营养干粮",
+    priceCny: 85
+  },
+  {
+    img: "https://via.placeholder.com/400x300/fef4e8/222?text=Cat+Food",
+    alt: "全价猫粮",
+    name: "全价猫粮",
+    desc: "猫咪均衡营养粮",
+    priceCny: 78
+  }
+];
+const grid = document.getElementById("productGrid");
+products.forEach(p => {
+  const convertedPrice = (p.priceCny * currency.rate).toFixed(2);
+  grid.innerHTML += `
+    <article class="card">
+      <img src="${p.img}" alt="${p.alt}" loading="lazy">
+      <div class="card-body">
+        <h3>${p.name}</h3>
+        <div class="madein">产地：中国</div>
+        <div class="desc">${p.desc}</div>
+        <div class="price">${currency.symbol} ${convertedPrice}</div>
+        <div class="moq">起订量：10件</div>
+        <a class="btn" href="mailto:1125810347@qq.com?subject=询价：${encodeURIComponent(p.name)}">邮件询价</a>
+      </div>
+    </article>
+  `;
+});
+document.getElementById("langSelector").onchange = function(){
+  window.location.href = this.value;
+};
+</script>
+</body>
+</html>

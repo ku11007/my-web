@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Supplies Wholesale | Made in China</title>
+  <meta name="description" content="Wholesale pet supplies, MOQ 10 pcs, made in China, contact us by email for price and shipping details.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="en.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="alternate" hreflang="zh-CN" href="zh-CN.html">
+  <link rel="alternate" hreflang="zh-TW" href="zh-TW.html">
+  <link rel="alternate" hreflang="ja" href="ja.html">
+  <link rel="alternate" hreflang="ko" href="ko.html">
+  <link rel="alternate" hreflang="vi" href="vi.html">
+  <link rel="alternate" hreflang="th" href="th.html">
+  <link rel="alternate" hreflang="pt-BR" href="pt-BR.html">
+  <link rel="alternate" hreflang="ru" href="ru.html">
+  <link rel="alternate" hreflang="tr" href="tr.html">
+  <link rel="alternate" hreflang="ms" href="ms.html">
+  <link rel="alternate" hreflang="km" href="km.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Pet Supplies Wholesale",
+    "email": "1125810347@qq.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "CN"
+    }
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f8f9fa; color: #222; line-height: 1.6; }
+    header { background: #222; color: white; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap:12px; }
+    .logo { font-size: 20px; font-weight: bold; }
+    select { padding: 6px 10px; border-radius: 6px; border: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    .intro { margin-bottom: 32px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+    .card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px #00000015; }
+    .card img { width: 100%; height: 200px; object-fit: cover; }
+    .card-body { padding: 16px; }
+    .madein { color: #666; font-size: 13px; margin: 4px 0; }
+    .price { font-size: 18px; font-weight: bold; color: #b32424; margin:8px 0; }
+    .moq { font-size:14px; color:#444; margin-bottom:10px; }
+    .desc { font-size:14px; color:#555; margin-bottom:12px; }
+    .btn { display: inline-block; background: #2563eb; color: white; padding: 8px 14px; border-radius: 6px; text-decoration: none; font-size:14px; }
+    .policy { margin-top:40px; background:#fff; padding:20px; border-radius:10px; }
+    footer { margin-top:40px; padding:20px; text-align:center; color:#666; font-size:14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Pet Supplies Wholesale</div>
+    <select id="langSelector">
+      <option value="en.html" selected>English</option>
+      <option value="zh-CN.html">简体中文</option>
+      <option value="zh-TW.html">繁體中文</option>
+      <option value="ja.html">日本語</option>
+      <option value="ko.html">한국어</option>
+      <option value="vi.html">Tiếng Việt</option>
+      <option value="th.html">ไทย</option>
+      <option value="pt-BR.html">Português (BR)</option>
+      <option value="ru.html">Русский</option>
+      <option value="tr.html">Türkçe</option>
+      <option value="ms.html">Bahasa Melayu</option>
+      <option value="km.html">ខ្មែរ</option>
+    </select>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <h2>Pet Supplies Wholesale</h2>
+      <p style="margin-top:8px">We supply pet goods made in China. MOQ: 10 pcs for each item. Exchange rates are for reference only, final price on formal quotation.</p>
+    </section>
+    <section class="grid" id="productGrid"></section>
+    <section class="policy">
+      <h3>Wholesale Terms</h3>
+      <p style="margin-top:8px">All products are made in China. Minimum order quantity: 10 pcs per SKU. Please send email to get exact price and shipping quotation.</p>
+    </section>
+  </main>
+  <footer>Contact Email: 1125810347@qq.com | Rates for reference only</footer>
+<script>
+const currency = { code:"USD", rate:0.14, symbol:"$" };
+const products = [
+  {
+    img: "https://via.placeholder.com/400x300/e8f4ff/222?text=Dog+Food",
+    alt: "Adult dog dry food",
+    name: "Adult Dry Dog Food",
+    desc: "Nutritious dry food for adult dogs",
+    priceCny: 85
+  },
+  {
+    img: "https://via.placeholder.com/400x300/fef4e8/222?text=Cat+Food",
+    alt: "Cat food",
+    name: "Complete Cat Food",
+    desc: "Balanced nutrition for cats",
+    priceCny: 78
+  }
+];
+const grid = document.getElementById("productGrid");
+products.forEach(p => {
+  const convertedPrice = (p.priceCny * currency.rate).toFixed(2);
+  grid.innerHTML += `
+    <article class="card">
+      <img src="${p.img}" alt="${p.alt}" loading="lazy">
+      <div class="card-body">
+        <h3>${p.name}</h3>
+        <div class="madein">Made in China</div>
+        <div class="desc">${p.desc}</div>
+        <div class="price">${currency.symbol} ${convertedPrice}</div>
+        <div class="moq">MOQ: 10 pcs</div>
+        <a class="btn" href="mailto:1125810347@qq.com?subject=Inquiry: ${encodeURIComponent(p.name)}">Email Inquiry</a>
+      </div>
+    </article>
+  `;
+});
+document.getElementById("langSelector").onchange = function(){
+  window.location.href = this.value;
+};
+</script>
+</body>
+</html>
